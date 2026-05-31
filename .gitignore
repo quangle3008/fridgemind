@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+dist/
+.pnp
+.pnp.js
+
+# Environment
+.env
+.env.local
+.env.example
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+
+# Debug/Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+coverage/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+.husky/_

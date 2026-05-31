@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Fridge Mind AI · Cook-What-You-Have</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..125,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #FFFBF5; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #1C1917;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    button { font-family: inherit; white-space: nowrap; }
+    a { text-decoration: none; white-space: nowrap; }
+    /* tiny scrollbar polish */
+    ::-webkit-scrollbar { width: 12px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #E7E0D8; border: 3px solid #FFFBF5; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D6CDB8; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="shared.jsx"></script>
+  <script type="text/babel" src="recipe-card.jsx"></script>
+  <script type="text/babel" src="recipe-modal.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "tone": "casual",
+      "accent": "#EA580C"
+    }/*EDITMODE-END*/;
+
+    function Root() {
+      const [t, setTweak] = window.useTweaks(TWEAK_DEFAULTS);
+
+      return (
+        <React.Fragment>
+          <window.FridgeMindApp tone={t.tone} accent={t.accent} />
+
+          <window.TweaksPanel title="Tweaks · Fridge Mind AI">
+            <window.TweakSection label="Tông giọng văn" />
+            <window.TweakRadio
+              label="Copy"
+              value={t.tone}
+              options={[
+                { value: 'formal',  label: 'Formal' },
+                { value: 'casual',  label: 'Casual' },
+                { value: 'playful', label: 'Playful' },
+              ]}
+              onChange={(v) => setTweak('tone', v)} />
+
+            <window.TweakSection label="Màu accent" />
+            <window.TweakColor
+              label="Accent"
+              value={t.accent}
+              options={['#EA580C', '#16A34A', '#DB2777', '#2563EB', '#7C3AED']}
+              onChange={(v) => setTweak('accent', v)} />
+
+            <window.TweakSection label="Hướng dẫn" />
+            <div style={{ fontSize: 11, lineHeight: 1.55, color: 'rgba(41,38,27,.65)' }}>
+              • Gõ nguyên liệu + <b>Enter</b> hoặc <b>Thêm</b> để thêm vào tủ<br/>
+              • <b>Tìm món</b> chuyển sang chế độ "Kết quả của bạn"<br/>
+              • <b>Thịnh hành</b> hiện mặc định, không cần input<br/>
+              • <b>Xem thêm</b> mở thêm 4 món mỗi lần
+            </div>
+          </window.TweaksPanel>
+        </React.Fragment>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<Root />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+server:
+  domain: "fridgemind.justme.publicvm.com" # example: "myapp.tcbs.dev"
+  port: 3000
+
+# Chỉ định các key muốn để ở dạng text (không mã hóa)
+env_public:
+  NEXT_PUBLIC_API_URL: ""
+  NODE_ENV: ""
+  USE_DB: "false"
+  DB_TYPES: "postgres"
+
+# encrypted secrets from npm run ci:encrypt
+env_secrets:
+ 

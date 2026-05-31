@@ -1,0 +1,52 @@
+{
+  "name": "recipe_text_index",
+  "collectionName": "recipes",
+  "database": "fridgemind",
+  "type": "search",
+  "definition": {
+    "mappings": {
+      "dynamic": false,
+      "fields": {
+        "title": [
+          { "type": "string", "analyzer": "lucene.standard" },
+          {
+            "type": "autocomplete",
+            "tokenization": "edgeGram",
+            "minGrams": 2,
+            "maxGrams": 15,
+            "foldDiacritics": true
+          }
+        ],
+        "cuisine": [
+          { "type": "string", "analyzer": "lucene.standard" },
+          { "type": "autocomplete", "tokenization": "edgeGram", "minGrams": 2, "maxGrams": 15, "foldDiacritics": true },
+          { "type": "stringFacet" }
+        ],
+        "tags": [
+          { "type": "string", "analyzer": "lucene.standard" },
+          { "type": "autocomplete", "tokenization": "edgeGram", "minGrams": 2, "maxGrams": 15, "foldDiacritics": true },
+          { "type": "stringFacet" }
+        ],
+        "flavorProfile": [
+          { "type": "string", "analyzer": "lucene.standard" },
+          { "type": "autocomplete", "tokenization": "edgeGram", "minGrams": 2, "maxGrams": 15, "foldDiacritics": true }
+        ],
+        "ingredients": {
+          "type": "document",
+          "fields": {
+            "name": [
+              { "type": "string", "analyzer": "lucene.standard" },
+              {
+                "type": "autocomplete",
+                "tokenization": "edgeGram",
+                "minGrams": 2,
+                "maxGrams": 15,
+                "foldDiacritics": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
