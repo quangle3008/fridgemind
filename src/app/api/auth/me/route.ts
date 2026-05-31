@@ -37,30 +37,3 @@ export async function GET(req: NextRequest) {
   }
 }
 
-
-//todo
-
-//mỗi món có 1 nút bấm vào giải thích, nó sẽ giải thích vì sao ra dc món đó
-//ko cần llm, chỉ cần show cách tính, kết quả tìm kiếm, các thông số 
-// và các bước để tính ra dc số điểm cuối cùng, và giải thích các thông số
-//trong phần vì sao gợi ý món này
-
-// cho tim kiem gan dung real time nguyen lieu, ten mon an dc ko
-// lam sao tich hop dc nhieu tinh nang cua mongodb nhat co the
-
-// cách lọc trending Chưa có nhưng có thể bổ sung dễ
-// Yếu tố	Nguồn sẵn	Ý nghĩa
-// recipe.popularity Có	boost Prior cho recipe chưa có interactions — tránh cold-start kiểu "không ai biết món ngon"
-// Unique users (không phải total interactions)	Aggregate được	Tránh 1 user spam 100 cook làm méo trending
-// Diversity / MMR	Tính ở app	Tránh top 10 toàn món gà — re-rank giảm trùng lặp
-// Day-of-week	now.getDay()	T7/CN boost món elaborate, T2-T6 boost món nhanh
-// Recipe age	recipe.createdAt	Boost nhẹ recipe mới để có discovery
-// Conversion rate	Aggregate view→cook	Recipe view nhiều mà ít cook = quality thấp
-
-
-// Setup tối ưu cho judge MongoDB:
-
-
-// 3. Vector quantization (int8) ← optimization
-// 4. Change Streams ← update popularity realtime (fix TODO)
-// 5. Time Series collection ← user interactions analytics
